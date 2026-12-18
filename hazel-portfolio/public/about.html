@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Hazel</title>
+  <meta name="description" content="About Hazel, a visual identity and brand designer, and the services on offer.">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="about">
+  <main>
+    <div class="wrap">
+      <div class="page-title">
+        <span class="eyebrow">About</span>
+        <h1 style="margin-top:18px">Hello, I'm <span id="who" style="color:var(--accent)">Hazel</span>.</h1>
+      </div>
+      <div class="about-grid">
+        <div class="about-visual reveal" aria-hidden="true"><span class="logo-mark"></span></div>
+        <div class="about-text reveal">
+          <div id="about"></div>
+          <ul class="services" id="services" aria-label="Services"></ul>
+          <p style="margin-top:36px"><a class="btn" href="/contact">Let's work together <span class="arrow">&rarr;</span></a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    HZ.site.then(s => {
+      document.getElementById('who').textContent = s.name || 'Hazel';
+      document.getElementById('about').innerHTML = (s.about || '').split(/\n{2,}/).map(t => `<p>${HZ.esc(t)}</p>`).join('');
+      document.getElementById('services').innerHTML = (s.services || []).map(x => `<li>${HZ.esc(x)}</li>`).join('');
+    });
+  </script>
+</body>
+</html>

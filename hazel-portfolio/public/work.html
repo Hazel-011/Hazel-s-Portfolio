@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Work — Hazel</title>
+  <meta name="description" content="Selected visual identity and brand design projects by Hazel.">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="work">
+  <main>
+    <div class="wrap">
+      <div class="page-title">
+        <span class="eyebrow">Portfolio</span>
+        <h1 style="margin-top:18px">Work</h1>
+        <p>Identities, systems and the details in between.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    (async () => {
+      const projects = await fetch('/api/projects').then(r => r.json());
+      const grid = document.getElementById('grid');
+      const filters = document.getElementById('filters');
+      const cats = [...new Set(projects.map(p => p.category).filter(Boolean))];
+      let active = new URLSearchParams(location.search).get('c') || 'All';
+      if (active !== 'All' && !cats.includes(active)) active = 'All';
+
+      const render = () => {
+        const list = active === 'All' ? projects : projects.filter(p => p.category === active);
+        grid.innerHTML = list.length ? list.map((p, i) => HZ.cardHTML(p, i)).join('') : '<p class="empty" style="grid-column:1/-1">No projects here yet.</p>';
+        HZ.observe(grid);
+        filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.c === active)));
+      };
+      if (cats.length > 1) {
+        filters.innerHTML = ['All', ...cats].map(c => `<button class="chip" type="button" data-c="${HZ.esc(c)}" aria-pressed="false">${HZ.esc(c)}</button>`).join('');
+        filters.addEventListener('click', e => {
+          const b = e.target.closest('.chip'); if (!b) return;
+          active = b.dataset.c;
+          history.replaceState(null, '', active === 'All' ? '/work' : '/work?c=' + encodeURIComponent(active));
+          render();
+        });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

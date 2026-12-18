@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hazel — Visual identity & brand designer</title>
+  <meta name="description" content="Hazel is a visual identity and brand designer. Logos, brand systems and the everyday pieces that bring a brand to life.">
+  <meta property="og:title" content="Hazel — Visual identity & brand designer">
+  <meta property="og:description" content="Logos, brand systems and the everyday pieces that bring a brand to life.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+  <main>
+    <section class="hero">
+      <span class="logo-mark hero-mark" aria-hidden="true"></span>
+      <div class="wrap">
+        <span class="eyebrow" id="tagline">Visual identity &amp; brand design</span>
+        <h1>Brands that feel <em>inevitable.</em></h1>
+        <div class="hero-row">
+          <p class="lead" id="intro">I help brands find a clear, memorable look and the system to keep it consistent everywhere it shows up.</p>
+          <div class="hero-cta">
+            <a class="btn" href="/work">View work <span class="arrow">&rarr;</span></a>
+            <a class="btn ghost" href="/contact">Start a project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Selected work</h2>
+          <a class="link-arrow" href="/work">All projects <span>&rarr;</span></a>
+        </div>
+        <div class="grid" id="featured"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    (async () => {
+      const [site, projects] = await Promise.all([HZ.site, fetch('/api/projects').then(r => r.json())]);
+      if (site.tagline) document.getElementById('tagline').textContent = site.tagline;
+      if (site.intro) document.getElementById('intro').textContent = site.intro;
+      const el = document.getElementById('featured');
+      const featured = projects.filter(p => p.featured);
+      const list = (featured.length ? featured.concat(projects.filter(p => !p.featured)) : projects).slice(0, 4);
+      el.innerHTML = list.length
+        ? list.map((p, i) => HZ.cardHTML(p, i)).join('')
+        : '<p class="empty" style="grid-column:1/-1">Projects will appear here once published from the admin.</p>';
+      HZ.observe(el);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin — Hazel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+  <!-- Login -->
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <h1>Admin</h1>
+      <p>Sign in to manage your portfolio.</p>
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required autofocus></div>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn" type="submit">Sign in <span class="arrow">&rarr;</span></button>
+      <a class="muted-link" href="/">&larr; Back to site</a>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="admin-bar">
+      <div class="wrap">
+        <a class="brand" href="/" title="View site"><span class="logo-mark" aria-hidden="true"></span><span>Hazel <small>admin</small></span></a>
+        <nav class="tabs" role="tablist" aria-label="Admin sections">
+          <button role="tab" id="tab-projects" aria-selected="true" data-tab="projects">Projects</button>
+          <button role="tab" id="tab-site" aria-selected="false" data-tab="site">Site content</button>
+        </nav>
+        <div class="header-actions">
+          <a class="btn ghost small" href="/" target="_blank" rel="noopener">View site &#8599;</a>
+          <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark and light mode" id="theme">
+            <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+            <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+          <button class="btn ghost small" type="button" id="logout">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap admin-main">
+      <div class="banner" id="pw-warning" hidden>You're using the default password (<code>changeme</code>). Set the <code>ADMIN_PASSWORD</code> environment variable before putting this site online.</div>
+
+      <section id="panel-projects">
+        <div class="panel-head">
+          <div><h1>Projects</h1><p class="muted" id="count"></p></div>
+          <button class="btn" type="button" id="new-project">+ New project</button>
+        </div>
+        <ul class="proj-list" id="list"></ul>
+        <p class="muted hint">Drag rows (or use the arrows) to set the order they appear in on your site.</p>
+      </section>
+
+      <section id="panel-site" hidden>
+        <div class="panel-head"><div><h1>Site content</h1><p class="muted">Text that appears on your home, about and contact pages.</p></div></div>
+        <form id="site-form" class="form-card">
+          <div class="row2">
+            <div class="field"><label for="s-name">Name</label><input id="s-name" name="name"></div>
+            <div class="field"><label for="s-tagline">Tagline</label><input id="s-tagline" name="tagline"></div>
+          </div>
+          <div class="field"><label for="s-intro">Home page intro</label><textarea id="s-intro" name="intro" rows="2"></textarea></div>
+          <div class="field"><label for="s-about">About (blank line between paragraphs)</label><textarea id="s-about" name="about" rows="7"></textarea></div>
+          <div class="field"><label for="s-services">Services (one per line)</label><textarea id="s-services" name="services" rows="6"></textarea></div>
+          <div class="row2">
+            <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email"></div>
+            <div class="field"><label for="s-instagram">Instagram URL</label><input id="s-instagram" name="instagram" type="url" placeholder="https://"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="s-behance">Behance URL</label><input id="s-behance" name="behance" type="url" placeholder="https://"></div>
+            <div class="field"><label for="s-linkedin">LinkedIn URL</label><input id="s-linkedin" name="linkedin" type="url" placeholder="https://"></div>
+          </div>
+          <div><button class="btn" type="submit">Save changes</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Project editor -->
+  <div class="drawer" id="drawer" hidden>
+    <div class="drawer-bg" data-close></div>
+    <form class="drawer-panel" id="project-form" aria-labelledby="drawer-title" novalidate>
+      <div class="drawer-head">
+        <h2 id="drawer-title">New project</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div class="drawer-body">
+        <div class="field"><label for="f-title">Title *</label><input id="f-title" name="title" required maxlength="120" placeholder="e.g. Ember Coffee Roasters"></div>
+        <div class="row2">
+          <div class="field"><label for="f-client">Client</label><input id="f-client" name="client" maxlength="120"></div>
+          <div class="field"><label for="f-year">Year</label><input id="f-year" name="year" maxlength="10" inputmode="numeric" placeholder="2026"></div>
+        </div>
+        <div class="field"><label for="f-category">Category</label><input id="f-category" name="category" maxlength="60" list="cats" placeholder="Identity, Packaging, Logo…"><datalist id="cats"></datalist></div>
+        <div class="field"><label for="f-description">Description</label><textarea id="f-description" name="description" rows="5" maxlength="4000" placeholder="The brief, the idea, what you made."></textarea></div>
+
+        <fieldset class="field">
+          <legend>Accent colour</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+
+        <div class="field">
+          <label>Cover image</label>
+          <div class="cover-pick">
+            <div class="cover-preview" id="cover-preview"><span>No cover</span></div>
+            <div>
+              <label class="btn ghost small" for="f-cover">Choose cover</label>
+              <input id="f-cover" type="file" accept="image/*" class="sr-only">
+              <p class="muted small-note">Or press ★ on a gallery image. Defaults to the first image.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gallery</label>
+          <div class="dropzone" id="dropzone" tabindex="0">
+            <input id="f-images" type="file" accept="image/*" multiple class="sr-only">
+            <strong>Drop images here</strong> or <button type="button" class="linkish" id="browse">browse</button>
+            <span class="muted small-note">JPG, PNG, WebP, GIF. Large files are resized and optimised automatically.</span>
+          </div>
+          <ul class="gal" id="gal"></ul>
+        </div>
+
+        <div class="toggles">
+          <label class="switch"><input type="checkbox" id="f-published"><span></span> Published</label>
+          <label class="switch"><input type="checkbox" id="f-featured"><span></span> Show on home page</label>
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <div class="progress" id="progress" hidden><i></i></div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="foot-actions">
+          <button class="btn ghost" type="button" data-close>Cancel</button>
+          <button class="btn" type="submit" id="save">Save project</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
