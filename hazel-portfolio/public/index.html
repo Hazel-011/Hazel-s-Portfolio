@@ -22,10 +22,10 @@
     <section class="hero">
       <span class="logo-mark hero-mark" aria-hidden="true"></span>
       <div class="wrap">
-        <span class="eyebrow" id="tagline">Visual identity &amp; brand design</span>
-        <h1>Brands that feel <em>inevitable.</em></h1>
+        <span class="eyebrow fade pending" id="tagline">Visual identity &amp; brand design</span>
+        <h1 id="hero-title" class="fade pending">Brands that feel <em>inevitable.</em></h1>
         <div class="hero-row">
-          <p class="lead" id="intro">I help brands find a clear, memorable look and the system to keep it consistent everywhere it shows up.</p>
+          <p class="lead fade pending" id="intro">I help brands find a clear, memorable look and the system to keep it consistent everywhere it shows up.</p>
           <div class="hero-cta">
             <a class="btn" href="/work">View work <span class="arrow">&rarr;</span></a>
             <a class="btn ghost" href="/contact">Start a project</a>
@@ -49,8 +49,14 @@
   <script>
     (async () => {
       const [site, projects] = await Promise.all([HZ.site, fetch('/api/projects').then(r => r.json())]);
-      if (site.tagline) document.getElementById('tagline').textContent = site.tagline;
-      if (site.intro) document.getElementById('intro').textContent = site.intro;
+      document.getElementById('tagline').textContent = site.tagline || '';
+      document.getElementById('intro').textContent = site.intro || '';
+      const h1 = document.getElementById('hero-title'), title = site.heroTitle || '', acc = site.heroAccent || '';
+      h1.textContent = '';
+      const at = acc ? title.indexOf(acc) : -1;
+      if (at >= 0) { h1.append(title.slice(0, at)); const em = document.createElement('em'); em.textContent = acc; h1.append(em, title.slice(at + acc.length)); }
+      else h1.textContent = title;
+      HZ.reveal();
       const el = document.getElementById('featured');
       const featured = projects.filter(p => p.featured);
       const list = (featured.length ? featured.concat(projects.filter(p => !p.featured)) : projects).slice(0, 4);

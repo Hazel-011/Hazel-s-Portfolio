@@ -17,7 +17,14 @@ const DEFAULT_SITE = {
   email: 'hello@example.com',
   instagram: '',
   behance: '',
-  linkedin: ''
+  linkedin: '',
+  heroTitle: 'Brands that feel inevitable.',
+  heroAccent: 'inevitable.',
+  workTitle: 'Work',
+  workIntro: 'Identities, systems and the details in between.',
+  contactTitle: "Let's make\nsomething.",
+  contactIntro: "Tell me about your brand and where it's headed. I reply within a couple of working days.",
+  photo: null
 };
 
 // short in-memory cache so busy pages don't hit storage on every request

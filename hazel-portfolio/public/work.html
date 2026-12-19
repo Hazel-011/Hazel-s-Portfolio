@@ -19,8 +19,8 @@
     <div class="wrap">
       <div class="page-title">
         <span class="eyebrow">Portfolio</span>
-        <h1 style="margin-top:18px">Work</h1>
-        <p>Identities, systems and the details in between.</p>
+        <h1 id="work-title" class="fade pending" style="margin-top:18px">Work</h1>
+        <p id="work-intro" class="fade pending">Identities, systems and the details in between.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
       <div class="grid" id="grid"></div>
@@ -29,6 +29,11 @@
 
   <script src="/js/layout.js"></script>
   <script>
+    HZ.site.then(s => {
+      document.getElementById('work-title').textContent = s.workTitle || 'Work';
+      document.getElementById('work-intro').textContent = s.workIntro || '';
+      HZ.reveal();
+    });
     (async () => {
       const projects = await fetch('/api/projects').then(r => r.json());
       const grid = document.getElementById('grid');

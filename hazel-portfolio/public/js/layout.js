@@ -94,6 +94,11 @@
     }
   });
 
-  window.HZ = { esc, site: sitePromise, observe, cardHTML };
+  // text that comes from the admin starts hidden (.pending) so it never flashes the default wording
+  const reveal = () => document.querySelectorAll('.pending').forEach((e) => e.classList.remove('pending'));
+  setTimeout(reveal, 2500);
+  sitePromise.then(() => {}, () => {}).finally(() => setTimeout(reveal, 3000));
+
+  window.HZ = { esc, site: sitePromise, observe, cardHTML, reveal };
   observe();
 })();

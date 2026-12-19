@@ -19,8 +19,9 @@
     <div class="wrap">
       <div class="page-title">
         <span class="eyebrow">Contact</span>
-        <h1 style="margin-top:18px">Let's make<br>something.</h1>
-        <p>Tell me about your brand and where it's headed. I reply within a couple of working days.</p>
+        <h1 id="contact-title" class="fade pending" style="margin-top:18px">Let's make
+something.</h1>
+        <p id="contact-intro" class="fade pending">Tell me about your brand and where it's headed. I reply within a couple of working days.</p>
       </div>
       <a class="contact-big" id="email" href="mailto:hello@example.com">hello@example.com</a>
       <div class="contact-links" id="socials"></div>
@@ -39,6 +40,9 @@
   <script>
     let to = '';
     HZ.site.then(s => {
+      document.getElementById('contact-title').textContent = s.contactTitle || "Let's make\nsomething.";
+      document.getElementById('contact-intro').textContent = s.contactIntro || '';
+      HZ.reveal();
       to = s.email || '';
       const a = document.getElementById('email');
       if (to) { a.href = 'mailto:' + to; a.textContent = to; } else { a.style.display = 'none'; }

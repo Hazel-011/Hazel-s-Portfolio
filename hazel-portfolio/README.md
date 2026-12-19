@@ -6,6 +6,7 @@ Your designs are added from the separate **hazel-admin** project. Both projects 
 
 - Black & white with six accent colours, light/dark toggle, hamburger menu on mobile, fully responsive
 - Until you save something in the admin, the site shows three sample projects
+- The headline, intro, About text, profile photo, page titles and contact details are all edited from the admin's **Site content** tab
 
 ## Deploy (GitHub + Vercel)
 

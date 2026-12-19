@@ -22,7 +22,7 @@
         <h1 style="margin-top:18px">Hello, I'm <span id="who" style="color:var(--accent)">Hazel</span>.</h1>
       </div>
       <div class="about-grid">
-        <div class="about-visual reveal" aria-hidden="true"><span class="logo-mark"></span></div>
+        <div class="about-visual reveal" id="about-visual" aria-hidden="true"><span class="logo-mark"></span></div>
         <div class="about-text reveal">
           <div id="about"></div>
           <ul class="services" id="services" aria-label="Services"></ul>
@@ -35,6 +35,13 @@
   <script src="/js/layout.js"></script>
   <script>
     HZ.site.then(s => {
+      if (s.photo && s.photo.src) {
+        const box = document.getElementById('about-visual'), img = new Image();
+        img.alt = 'Portrait of ' + (s.name || 'Hazel'); img.decoding = 'async';
+        if (s.photo.thumb && s.photo.thumb !== s.photo.src) { img.srcset = s.photo.thumb + ' 900w, ' + s.photo.src + ' 2400w'; img.sizes = '(max-width: 800px) 100vw, 45vw'; }
+        img.src = s.photo.src;
+        box.replaceChildren(img); box.removeAttribute('aria-hidden');
+      }
       document.getElementById('who').textContent = s.name || 'Hazel';
       document.getElementById('about').innerHTML = (s.about || '').split(/\n{2,}/).map(t => `<p>${HZ.esc(t)}</p>`).join('');
       document.getElementById('services').innerHTML = (s.services || []).map(x => `<li>${HZ.esc(x)}</li>`).join('');
