@@ -1,59 +1,42 @@
-# Hazel: portfolio website
+# Hazel: public portfolio site
 
-A minimalist portfolio for a visual identity & brand designer, with a built-in admin where you upload your own work.
+This is the **public website** that visitors see: Home, Work, project pages, About and Contact. It is read-only and contains no admin or upload code.
 
-- Black & white base with six accent colours (ember, azure, lime, violet, rose, sun). Each project picks its accent.
-- Light / dark mode toggle (remembers your choice, follows your device by default)
-- Fully responsive, with a hamburger menu on phones and tablets
-- Admin at `/admin`: create, edit, reorder, publish/unpublish and delete projects; drag-and-drop image upload with automatic resizing and compression; edit your About text, services, email and social links
-- Your logo is used in the header, footer, favicon and hero (it follows the theme colour)
+Your designs are added from the separate **hazel-admin** project. Both projects share one Vercel Blob store: the admin writes to it, this site reads from it.
 
-## Run it
+- Black & white with six accent colours, light/dark toggle, hamburger menu on mobile, fully responsive
+- Until you save something in the admin, the site shows three sample projects
 
-You need Node.js 18 or newer.
+## Deploy (GitHub + Vercel)
+
+Do the admin first (see its README), because it creates the shared storage. Then:
+
+1. Push this folder to its own GitHub repo.
+2. In Vercel: **Add New → Project**, import the repo. **Framework Preset: Other.** No build settings, no environment variables needed.
+3. Deploy.
+4. Open your **Blob store** in Vercel (Storage tab) → **Projects** tab → **Connect to Project** → pick this project (all environments). Then **Redeploy** this project.
+
+That's it. Anything you publish in the admin now appears here within about 30 seconds.
+
+Add your own domain under **Settings → Domains**.
+
+## Run it on your computer
+
+Needs Node.js 20+.
 
 ```bash
 npm install
-ADMIN_PASSWORD="choose-a-strong-password" npm start
+npm start
 ```
 
-Windows (PowerShell):
+Open http://localhost:3000. Locally it reads the files the admin saves into a `hazel-data` folder next to the two projects (or the folder in the `HAZEL_DATA` environment variable). Run the admin at the same time to add work.
 
-```powershell
-npm install
-$env:ADMIN_PASSWORD="choose-a-strong-password"; npm start
-```
-
-Then open http://localhost:3000 for the site and http://localhost:3000/admin to sign in.
-
-If you don't set `ADMIN_PASSWORD`, the password is `changeme`. Change it before putting the site online.
-
-## Adding your work
-
-1. Go to `/admin` and sign in.
-2. **New project**: add a title, client, year, category, description, pick an accent colour, drop in your images.
-3. For each image you can add a caption and choose **Full width** or **Half width**. Two half-width images in a row sit side by side. Use ★ to choose the cover, and the arrows to reorder.
-4. Toggle **Published** to make it live, or leave it as a draft. **Show on home page** puts it in Selected work on the home page.
-
-The three sample projects (Ember, Northwind, Marlow) are placeholders: delete them in the admin once you've added your own.
-
-## Where things live
+## Files
 
 | Path | What it is |
 |---|---|
-| `public/` | The website (HTML, CSS, JS, logo in `public/assets/`) |
-| `data/` | Your projects and site text (JSON files). **Back this up.** |
-| `uploads/` | Your uploaded images. **Back this up.** |
-| `server.js` | The server and admin API |
-
-## Putting it online
-
-This is a small Node app with a persistent `data/` and `uploads/` folder, so it needs a host that keeps files between restarts: a small VPS, Render, Railway or Fly.io with a persistent volume. Static-only hosts (Netlify, GitHub Pages) won't work because the admin needs a server.
-
-When deployed, set `NODE_ENV=production` (marks the login cookie as secure, so serve over HTTPS), `ADMIN_PASSWORD`, and mount a persistent volume for `data/` and `uploads/`. The server listens on `PORT` (default 3000).
-
-## Notes
-
-- Fonts (Bricolage Grotesque and Inter) load from Google Fonts. Without a connection the site falls back to your system font.
-- The contact form opens the visitor's email app with a pre-filled message to your email address. Set your address in **Admin > Site content**.
-- Supported uploads: JPG, PNG, WebP, GIF, AVIF, TIFF (up to 40 MB each). They're converted to WebP automatically.
+| `public/` | The website: HTML, CSS, JS, logo (`public/assets/`) |
+| `app.js` | Read-only API that serves projects and site text |
+| `lib/storage.js` | Reads from Vercel Blob (or the local `hazel-data` folder) |
+| `api/index.js`, `vercel.json` | Vercel setup |
+| `server.js` | Local server for `npm start` |
