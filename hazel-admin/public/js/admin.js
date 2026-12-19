@@ -284,14 +284,42 @@
 
   // ---------- site content ----------
   const siteForm = $('#site-form');
+  const SITE_FIELDS = ['name', 'tagline', 'intro', 'heroTitle', 'heroAccent', 'about', 'workTitle', 'workIntro', 'contactTitle', 'contactIntro', 'email', 'instagram', 'behance', 'linkedin'];
+  let sitePhoto = null;        // saved photo {src, thumb, ratio} or null
+  let sitePhotoFile = null;    // newly chosen File, uploaded on save
+  let sitePhotoUrl = null;     // preview URL for the chosen File
+
+  function renderPhoto() {
+    const src = sitePhotoUrl || (sitePhoto && (sitePhoto.thumb || sitePhoto.src));
+    $('#photo-preview').innerHTML = src ? `<img src="${esc(src)}" alt="Profile photo preview">` : '<span>No photo</span>';
+    $('#photo-remove').hidden = !src;
+  }
+  const clearPhotoPreview = () => { if (sitePhotoUrl) URL.revokeObjectURL(sitePhotoUrl); sitePhotoUrl = null; sitePhotoFile = null; };
+  $('#s-photo').addEventListener('change', (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!f.type.startsWith('image/')) return toast('Please choose an image file', true);
+    clearPhotoPreview(); sitePhotoFile = f; sitePhotoUrl = URL.createObjectURL(f); renderPhoto();
+  });
+  $('#photo-remove').addEventListener('click', () => { clearPhotoPreview(); sitePhoto = null; renderPhoto(); });
+
   async function loadSite() {
     const s = await api('/api/admin/site');
-    ['name', 'tagline', 'intro', 'about', 'email', 'instagram', 'behance', 'linkedin'].forEach((k) => (siteForm.elements[k].value = s[k] || ''));
+    SITE_FIELDS.forEach((k) => (siteForm.elements[k].value = s[k] || ''));
     siteForm.elements.services.value = (s.services || []).join('\n');
+    clearPhotoPreview(); sitePhoto = s.photo || null; renderPhoto();
   }
   siteForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const body = Object.fromEntries(new FormData(siteForm)); body.services = body.services.split('\n');
-    try { await api('/api/admin/site', { method: 'PUT', body: JSON.stringify(body) }); toast('Site content saved'); } catch (err) { toast(err.message, true); }
+    const btn = siteForm.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const body = Object.fromEntries(new FormData(siteForm)); body.services = body.services.split('\n');
+      if (sitePhotoFile) { btn.textContent = 'Uploading photo…'; sitePhoto = await uploadImage(sitePhotoFile); clearPhotoPreview(); }
+      body.photo = sitePhoto;
+      btn.textContent = 'Saving…';
+      const saved = await api('/api/admin/site', { method: 'PUT', body: JSON.stringify(body) });
+      sitePhoto = saved.photo || null; renderPhoto();
+      toast('Site content saved');
+    } catch (err) { toast(err.message, true); }
+    finally { btn.disabled = false; btn.textContent = 'Save changes'; }
   });
 })();

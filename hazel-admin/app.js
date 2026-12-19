@@ -24,7 +24,14 @@ const DEFAULT_SITE = {
   email: 'hello@example.com',
   instagram: '',
   behance: '',
-  linkedin: ''
+  linkedin: '',
+  heroTitle: 'Brands that feel inevitable.',
+  heroAccent: 'inevitable.',
+  workTitle: 'Work',
+  workIntro: 'Identities, systems and the details in between.',
+  contactTitle: "Let's make\nsomething.",
+  contactIntro: "Tell me about your brand and where it's headed. I reply within a couple of working days.",
+  photo: null
 };
 
 const ACCENTS = ['ember', 'azure', 'lime', 'violet', 'rose', 'sun'];
@@ -252,18 +259,32 @@ app.delete('/api/admin/projects/:id', wrap(async (req, res) => {
 app.get('/api/admin/site', wrap(async (req, res) => res.json(await getSite(true))));
 app.put('/api/admin/site', wrap(async (req, res) => {
   const b = req.body || {};
+  const prev = await getSite(true);
+  let photo = cleanImage(b.photo);                       // null removes the photo
+  if (photo) photo = { src: photo.src, thumb: photo.thumb, ratio: photo.ratio };
+  const text = (v, n, fallback) => clip(v, n).trim() || fallback;
   const site = {
-    name: clip(b.name, 60).trim() || 'Hazel',
+    name: text(b.name, 60, 'Hazel'),
     tagline: clip(b.tagline, 120),
     intro: clip(b.intro, 400),
+    heroTitle: text(b.heroTitle, 120, DEFAULT_SITE.heroTitle),
+    heroAccent: clip(b.heroAccent, 60).trim(),
     about: clip(b.about, 5000),
     services: (Array.isArray(b.services) ? b.services : String(b.services || '').split('\n')).map((s) => clip(s, 60).trim()).filter(Boolean).slice(0, 20),
+    workTitle: text(b.workTitle, 60, DEFAULT_SITE.workTitle),
+    workIntro: clip(b.workIntro, 300),
+    contactTitle: text(b.contactTitle, 80, DEFAULT_SITE.contactTitle),
+    contactIntro: clip(b.contactIntro, 400),
     email: clip(b.email, 120).trim(),
     instagram: clip(b.instagram, 200).trim(),
     behance: clip(b.behance, 200).trim(),
-    linkedin: clip(b.linkedin, 200).trim()
+    linkedin: clip(b.linkedin, 200).trim(),
+    photo
   };
   await setDoc('site', site);
+  const keep = new Set(photo ? [photo.src, photo.thumb] : []);
+  const old = prev.photo ? [prev.photo.src, prev.photo.thumb] : [];
+  await storage.deleteFiles(old.filter((u) => u && !keep.has(u)));   // remove a replaced or removed photo's files
   res.json(site);
 }));
 

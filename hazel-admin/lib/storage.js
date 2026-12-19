@@ -41,6 +41,7 @@ async function readJSON(name) {
 async function writeJSON(name, data) {
   const body = JSON.stringify(data, null, 2);
   if (mode === 'local') {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
     const file = path.join(DATA_DIR, name + '.json');
     fs.writeFileSync(file + '.tmp', body);
     fs.renameSync(file + '.tmp', file);
@@ -58,6 +59,7 @@ async function writeJSON(name, data) {
 // ---------- image files ----------
 async function saveFile(buffer, filename, contentType) {
   if (mode === 'local') {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
     fs.writeFileSync(path.join(UPLOAD_DIR, filename), buffer);
     return `/uploads/${filename}`;
   }

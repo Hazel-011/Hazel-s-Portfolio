@@ -5,7 +5,12 @@ This is the **private admin** for your portfolio. Sign in, upload designs, and m
 - Create, edit, reorder, publish/unpublish and delete projects
 - Drag-and-drop image upload (large photos are shrunk in your browser, then optimised on the server)
 - Captions, full/half width layout per image, cover image, accent colour per project, "show on home page"
-- **Site content** tab: your name, tagline, About text, services, email, social links
+- **Site content** tab, where you edit the words and photo across your whole site, then press **Save changes**:
+  - **General:** your name
+  - **Home page:** the big headline (and which part of it is highlighted in colour), the small line above it, and the intro paragraph
+  - **About page:** your profile photo, your About text and your services list
+  - **Work page:** the page title and the line under it
+  - **Contact page:** the title and intro line, your email and your Instagram, Behance and LinkedIn links
 
 ## Deploy (GitHub + Vercel)
 
@@ -48,7 +53,8 @@ Open http://localhost:3001. Without `ADMIN_PASSWORD` the password is `changeme`.
 - Vercel limits each request to 4.5 MB, so images are uploaded one at a time and photos over about 3.5 MB are resized in your browser first. Files are stored at up to 2400px wide as WebP.
 - Draft projects are hidden from the site, but their text lives in the same store as everything else, so don't put anything confidential in a draft.
 - The three sample projects are placeholders. Delete them once you've added your own.
-- Set your real email under **Site content** (the placeholder is `hello@example.com`).
+- Set your real email under **Site content → Contact page** (the placeholder is `hello@example.com`).
+- Your profile photo is cropped to a 4:5 portrait on the About page, so portrait photos work best. Until you add one, your logo is shown.
 - Supported uploads: JPG, PNG, WebP, GIF, AVIF (export other formats as JPG or PNG first).
 
 ## Files

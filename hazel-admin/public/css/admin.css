@@ -133,3 +133,10 @@ code { background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; font-si
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); background: var(--fg); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: all .35s var(--ease); z-index: 90; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast.err { background: #e5484d; color: #fff; }
+
+/* site content form */
+.form-card h2 { font-size: 24px; margin: 18px 0 -2px; padding-top: 22px; border-top: 1px solid var(--line); }
+.form-card h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.photo-preview { width: 120px; aspect-ratio: 4 / 5; border-radius: 12px; background: var(--bg-soft); border: 1px dashed var(--line); display: grid; place-items: center; color: var(--fg-soft); font-size: 13px; overflow: hidden; flex: none; text-align: center; }
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.save-row { position: sticky; bottom: 0; padding: 14px 0 calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); }

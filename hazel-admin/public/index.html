@@ -62,15 +62,40 @@
       </section>
 
       <section id="panel-site" hidden>
-        <div class="panel-head"><div><h1>Site content</h1><p class="muted">Text that appears on your home, about and contact pages.</p></div></div>
+        <div class="panel-head"><div><h1>Site content</h1><p class="muted">Edit the text and photo that appear across your site, then save.</p></div></div>
         <form id="site-form" class="form-card">
-          <div class="row2">
-            <div class="field"><label for="s-name">Name</label><input id="s-name" name="name"></div>
-            <div class="field"><label for="s-tagline">Tagline</label><input id="s-tagline" name="tagline"></div>
+          <h2>General</h2>
+          <div class="field"><label for="s-name">Your name (header, footer, About page)</label><input id="s-name" name="name" maxlength="60"></div>
+
+          <h2>Home page</h2>
+          <div class="field"><label for="s-heroTitle">Big headline</label><textarea id="s-heroTitle" name="heroTitle" rows="2" maxlength="120"></textarea></div>
+          <div class="field"><label for="s-heroAccent">Part of the headline to highlight in colour</label><input id="s-heroAccent" name="heroAccent" maxlength="60" placeholder="e.g. inevitable."><span class="muted small-note">Copy it exactly as it appears in the headline. Leave empty for no highlight.</span></div>
+          <div class="field"><label for="s-tagline">Small line above the headline</label><input id="s-tagline" name="tagline" maxlength="120"></div>
+          <div class="field"><label for="s-intro">Intro paragraph under the headline</label><textarea id="s-intro" name="intro" rows="2" maxlength="400"></textarea></div>
+
+          <h2>About page</h2>
+          <div class="field">
+            <label>Profile photo</label>
+            <div class="cover-pick">
+              <div class="photo-preview" id="photo-preview"><span>No photo</span></div>
+              <div>
+                <label class="btn ghost small" for="s-photo">Choose photo</label>
+                <input id="s-photo" type="file" accept="image/*" class="sr-only">
+                <button type="button" class="btn ghost small" id="photo-remove" hidden>Remove</button>
+                <p class="muted small-note">Portrait photos work best (shown at 4:5). Until you add one, your logo is shown instead. Click Save changes to publish it.</p>
+              </div>
+            </div>
           </div>
-          <div class="field"><label for="s-intro">Home page intro</label><textarea id="s-intro" name="intro" rows="2"></textarea></div>
-          <div class="field"><label for="s-about">About (blank line between paragraphs)</label><textarea id="s-about" name="about" rows="7"></textarea></div>
+          <div class="field"><label for="s-about">About text (blank line between paragraphs)</label><textarea id="s-about" name="about" rows="7" maxlength="5000"></textarea></div>
           <div class="field"><label for="s-services">Services (one per line)</label><textarea id="s-services" name="services" rows="6"></textarea></div>
+
+          <h2>Work page</h2>
+          <div class="field"><label for="s-workTitle">Page title</label><input id="s-workTitle" name="workTitle" maxlength="60"></div>
+          <div class="field"><label for="s-workIntro">Line under the title</label><textarea id="s-workIntro" name="workIntro" rows="2" maxlength="300"></textarea></div>
+
+          <h2>Contact page</h2>
+          <div class="field"><label for="s-contactTitle">Page title (press Enter for a new line)</label><textarea id="s-contactTitle" name="contactTitle" rows="2" maxlength="80"></textarea></div>
+          <div class="field"><label for="s-contactIntro">Line under the title</label><textarea id="s-contactIntro" name="contactIntro" rows="2" maxlength="400"></textarea></div>
           <div class="row2">
             <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email"></div>
             <div class="field"><label for="s-instagram">Instagram URL</label><input id="s-instagram" name="instagram" type="url" placeholder="https://"></div>
@@ -79,7 +104,7 @@
             <div class="field"><label for="s-behance">Behance URL</label><input id="s-behance" name="behance" type="url" placeholder="https://"></div>
             <div class="field"><label for="s-linkedin">LinkedIn URL</label><input id="s-linkedin" name="linkedin" type="url" placeholder="https://"></div>
           </div>
-          <div><button class="btn" type="submit">Save changes</button></div>
+          <div class="save-row"><button class="btn" type="submit">Save changes</button></div>
         </form>
       </section>
     </main>
