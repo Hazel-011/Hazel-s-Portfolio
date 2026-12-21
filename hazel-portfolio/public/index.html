@@ -19,52 +19,31 @@
 </head>
 <body data-page="home">
   <main>
-    <section class="hero">
-      <span class="logo-mark hero-mark" aria-hidden="true"></span>
+    <section class="intro">
+      <img id="hero-img" alt="Portrait of Hazel" hidden>
       <div class="wrap">
-        <span class="eyebrow fade pending" id="tagline">Visual identity &amp; brand design</span>
-        <h1 id="hero-title" class="fade pending">Brands that feel <em>inevitable.</em></h1>
-        <div class="hero-row">
-          <p class="lead fade pending" id="intro">I help brands find a clear, memorable look and the system to keep it consistent everywhere it shows up.</p>
-          <div class="hero-cta">
-            <a class="btn" href="/work">View work <span class="arrow">&rarr;</span></a>
-            <a class="btn ghost" href="/contact">Start a project</a>
-          </div>
-        </div>
+        <div class="badge"><strong id="badge-title"></strong><span id="badge-text"></span></div>
+        <div><h1 id="headline"></h1><p class="rise" id="lead"></p>
+          <p class="rise" id="cta"><a class="btn" href="/work">See my projects</a></p></div>
       </div>
     </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2>Selected work</h2>
-          <a class="link-arrow" href="/work">All projects <span>&rarr;</span></a>
-        </div>
-        <div class="grid" id="featured"></div>
-      </div>
-    </section>
+    <section class="section"><div class="wrap"><h2 id="services-title"></h2><ol class="path" id="services"></ol></div></section>
+    <section class="section"><div class="wrap"><h2 id="skills-title"></h2><ul class="skills" id="skills"></ul></div></section>
   </main>
-
   <script src="/js/layout.js"></script>
   <script>
-    (async () => {
-      const [site, projects] = await Promise.all([HZ.site, fetch('/api/projects').then(r => r.json())]);
-      document.getElementById('tagline').textContent = site.tagline || '';
-      document.getElementById('intro').textContent = site.intro || '';
-      const h1 = document.getElementById('hero-title'), title = site.heroTitle || '', acc = site.heroAccent || '';
-      h1.textContent = '';
-      const at = acc ? title.indexOf(acc) : -1;
-      if (at >= 0) { h1.append(title.slice(0, at)); const em = document.createElement('em'); em.textContent = acc; h1.append(em, title.slice(at + acc.length)); }
-      else h1.textContent = title;
-      HZ.reveal();
-      const el = document.getElementById('featured');
-      const featured = projects.filter(p => p.featured);
-      const list = (featured.length ? featured.concat(projects.filter(p => !p.featured)) : projects).slice(0, 4);
-      el.innerHTML = list.length
-        ? list.map((p, i) => HZ.cardHTML(p, i)).join('')
-        : '<p class="empty" style="grid-column:1/-1">Projects will appear here once published from the admin.</p>';
-      HZ.observe(el);
-    })();
+    HZ.site.then((s) => {
+      const $ = (id) => document.getElementById(id), h = s.heroHeadline || '';
+      HZ.words($('headline'), h);
+      const after = h.split(' ').length * 70 + 150;
+      $('lead').textContent = s.heroIntro || '';
+      $('lead').style.setProperty('--d', after + 'ms'); $('cta').style.setProperty('--d', after + 150 + 'ms');
+      $('badge-title').textContent = s.badgeTitle || ''; $('badge-text').textContent = s.badgeText || '';
+      if (s.heroPhoto) { $('hero-img').src = s.heroPhoto.src; $('hero-img').hidden = false; }
+      $('services-title').textContent = s.servicesTitle || '';
+      $('services').innerHTML = (s.serviceItems || []).map((x) => `<li class="reveal"><div><h3>${HZ.esc(x.title)}</h3><p>${HZ.esc(x.text)}</p></div><i aria-hidden="true">➜</i></li>`).join('');
+      HZ.observe();
+    });
   </script>
 </body>
 </html>

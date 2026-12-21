@@ -5,7 +5,8 @@
 
   const page = document.body.dataset.page || '';
   const links = [
-    ['work', '/work', 'Work'],
+    ['home', '/', 'Home'],
+    ['work', '/work', 'Projects'],
     ['about', '/about', 'About'],
     ['contact', '/contact', 'Contact']
   ];
@@ -81,7 +82,24 @@
       <div class="card-meta"><h3>${esc(p.title)}</h3><span>${esc([p.client, p.year].filter(Boolean).join(' · '))}</span></div>
     </a>`;
 
+  const words = (el, text) => {
+    el.setAttribute('aria-label', text);
+    el.innerHTML = String(text).split(' ').map((w, i) => `<span class="rise" aria-hidden="true" style="--d:${i * 70}ms">${esc(w)}</span>`).join(' ');
+  };
+  const skills = (s) => {
+    const el = document.getElementById('skills');
+    if (!el) return;
+    document.getElementById('skills-title').textContent = s.skillsTitle || '';
+    el.innerHTML = (s.skills || []).map((k) => `<li>${esc(k.title)}</li>`).join('');
+  };
+
   sitePromise.then((site) => {
+    skills(site);
+    if (site.nav) {
+      const nav = header.querySelector('.nav');
+      nav.innerHTML = site.nav.map((n) => `<a class="nav-link" href="${esc(n.text)}"${n.text === location.pathname ? ' aria-current="page"' : ''}>${esc(n.title)}</a>`).join('');
+      nav.onclick = () => setMenu(false);
+    }
     document.querySelectorAll('.brand-name').forEach((n) => (n.textContent = site.name || 'Hazel'));
     const fl = document.getElementById('footer-links');
     if (fl) {
@@ -99,6 +117,6 @@
   setTimeout(reveal, 2500);
   sitePromise.then(() => {}, () => {}).finally(() => setTimeout(reveal, 3000));
 
-  window.HZ = { esc, site: sitePromise, observe, cardHTML, reveal };
+  window.HZ = { words, esc, site: sitePromise, observe, cardHTML, reveal };
   observe();
 })();

@@ -24,7 +24,8 @@ const DEFAULT_SITE = {
   workIntro: 'Identities, systems and the details in between.',
   contactTitle: "Let's make\nsomething.",
   contactIntro: "Tell me about your brand and where it's headed. I reply within a couple of working days.",
-  photo: null
+  photo: null,
+  ...{"heroHeadline": "Hey! I’m Hazel, a Visual & Brand Identity Designer.", "heroIntro": "I love turning ideas into identities with a point of view: thoughtful in strategy, striking to look at and unmistakably yours.", "badgeTitle": "Brand identity", "badgeText": "Strategy first, then the visuals.", "servicesTitle": "What I do", "skillsTitle": "My skills", "aboutHeading": "The person behind the brands.", "heroPhoto": {"src": "/assets/hero.jpg", "thumb": "/assets/hero.jpg", "ratio": 0.75}, "nav": [{"title": "Home", "text": "/"}, {"title": "Projects", "text": "/work"}, {"title": "About", "text": "/about"}, {"title": "Contact", "text": "/contact"}], "serviceItems": [{"title": "Branding & Packaging Design", "text": "Creating distinctive visual identities and thoughtful packaging that communicate a brand’s personality and values."}, {"title": "Social Media Design", "text": "Creating cohesive, visually engaging social media graphics that strengthen a brand’s online presence."}, {"title": "Flyer & Promotional Design", "text": "Designing attractive and effective promotional materials for campaigns, events and marketing communications."}], "skills": [{"title": "Typography"}, {"title": "Colour Theory"}, {"title": "Logo Design"}, {"title": "Layout & Composition"}, {"title": "Brand Strategy & Positioning"}, {"title": "Social Media Design"}, {"title": "Product Mockups"}]}
 };
 
 // short in-memory cache so busy pages don't hit storage on every request

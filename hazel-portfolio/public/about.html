@@ -17,24 +17,23 @@
 <body data-page="about">
   <main>
     <div class="wrap">
-      <div class="page-title">
-        <span class="eyebrow">About</span>
-        <h1 style="margin-top:18px">Hello, I'm <span id="who" style="color:var(--accent)">Hazel</span>.</h1>
-      </div>
+      <div class="page-title"><h1 id="heading"></h1></div>
       <div class="about-grid">
         <div class="about-visual reveal" id="about-visual" aria-hidden="true"><span class="logo-mark"></span></div>
         <div class="about-text reveal">
-          <div id="about"></div>
-          <ul class="services" id="services" aria-label="Services"></ul>
+          <h2 class="rise" id="lead" style="--d:350ms"></h2><div class="rise" id="about" style="--d:500ms"></div>
+          
           <p style="margin-top:36px"><a class="btn" href="/contact">Let's work together <span class="arrow">&rarr;</span></a></p>
         </div>
       </div>
     </div>
+<section class="section"><div class="wrap"><h2 id="skills-title"></h2><ul class="skills" id="skills"></ul></div></section>
   </main>
 
   <script src="/js/layout.js"></script>
   <script>
     HZ.site.then(s => {
+      s.photo = s.photo || s.heroPhoto;
       if (s.photo && s.photo.src) {
         const box = document.getElementById('about-visual'), img = new Image();
         img.alt = 'Portrait of ' + (s.name || 'Hazel'); img.decoding = 'async';
@@ -42,9 +41,9 @@
         img.src = s.photo.src;
         box.replaceChildren(img); box.removeAttribute('aria-hidden');
       }
-      document.getElementById('who').textContent = s.name || 'Hazel';
+      HZ.words(document.getElementById('heading'), s.aboutHeading || '');
+      document.getElementById('lead').textContent = s.heroHeadline || '';
       document.getElementById('about').innerHTML = (s.about || '').split(/\n{2,}/).map(t => `<p>${HZ.esc(t)}</p>`).join('');
-      document.getElementById('services').innerHTML = (s.services || []).map(x => `<li>${HZ.esc(x)}</li>`).join('');
     });
   </script>
 </body>
