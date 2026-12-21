@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Work — Hazel</title>
+  <title>My Projects — Hazel</title>
   <meta name="description" content="Selected visual identity and brand design projects by Hazel.">
   <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -19,7 +19,7 @@
     <div class="wrap">
       <div class="page-title">
         <span class="eyebrow">Portfolio</span>
-        <h1 id="work-title" class="fade pending" style="margin-top:18px">Work</h1>
+        <h1 id="work-title" class="fade pending" style="margin-top:18px">My Projects</h1>
         <p id="work-intro" class="fade pending">Identities, systems and the details in between.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
@@ -30,7 +30,7 @@
   <script src="/js/layout.js"></script>
   <script>
     HZ.site.then(s => {
-      document.getElementById('work-title').textContent = s.workTitle || 'Work';
+      document.getElementById('work-title').textContent = s.workTitle || 'My Projects';
       document.getElementById('work-intro').textContent = s.workIntro || '';
       HZ.reveal();
     });

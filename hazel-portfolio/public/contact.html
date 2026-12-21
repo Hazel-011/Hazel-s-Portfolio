@@ -47,7 +47,7 @@ something.</h1>
       const a = document.getElementById('email');
       if (to) { a.href = 'mailto:' + to; a.textContent = to; } else { a.style.display = 'none'; }
       document.getElementById('socials').innerHTML = [['instagram', 'Instagram'], ['behance', 'Behance'], ['linkedin', 'LinkedIn']]
-        .filter(([k]) => s[k]).map(([k, l]) => `<a class="btn ghost" href="${HZ.esc(s[k])}" target="_blank" rel="noopener">${l}</a>`).join('');
+        .filter(([k]) => s[k]).map(([k, l]) => `<a class="btn ghost" href="${HZ.esc(s[k])}" target="_blank" rel="noopener">${l}</a>`).join('') + (s.whatsapp ? `<a class="btn ghost" href="${'https://wa.me/' + String(s.whatsapp).replace(/\D/g, '').replace(/^0/, '234')}" target="_blank" rel="noopener">WhatsApp ${HZ.esc(s.whatsapp)}</a>` : '');
     });
     document.getElementById('form').addEventListener('submit', ev => {
       ev.preventDefault();

@@ -11,21 +11,21 @@ const DEFAULT_SITE = {
   name: 'Hazel',
   tagline: 'Visual identity & brand design',
   intro: 'I help brands find a clear, memorable look and the system to keep it consistent everywhere it shows up.',
-  about:
-    "I'm Hazel, a visual identity and brand designer. I work with founders and small teams to turn what a business stands for into a logo, a colour and type system, and the everyday pieces that bring it to life.\n\nMy approach is simple: listen closely, strip away what isn't needed, and design something that feels inevitable.",
+  about: "For me, branding is more than a logo. It's the feeling people get when they see your business, the story they remember, and the reason they choose you over everyone else.\n\nI specialise in helping brands find their voice visually. Whether you're starting from scratch or refreshing an existing brand, I work closely with you to understand your goals, your audience, and your values — then translate that into a clean, timeless, and distinctive identity.\n\nMy work covers logo design, brand guidelines, colour and typography systems, social media visuals, and packaging direction — everything you need to show up consistently and confidently.\n\nMy approach is simple: listen first, design with intention, and create work that lasts. I love working with people who care about their brand as much as I do.\n\nLet's build something that truly feels like you.",
+  whatsapp: '07063944343',
   services: ['Brand strategy', 'Logo & identity', 'Visual systems', 'Packaging', 'Brand guidelines', 'Print & digital collateral'],
-  email: 'hello@example.com',
+  email: 'preciousmakinde6@gmail.com',
   instagram: '',
   behance: '',
   linkedin: '',
   heroTitle: 'Brands that feel inevitable.',
   heroAccent: 'inevitable.',
-  workTitle: 'Work',
+  workTitle: 'My Projects',
   workIntro: 'Identities, systems and the details in between.',
   contactTitle: "Let's make\nsomething.",
   contactIntro: "Tell me about your brand and where it's headed. I reply within a couple of working days.",
   photo: null,
-  ...{"heroHeadline": "Hey! I’m Hazel, a Visual & Brand Identity Designer.", "heroIntro": "I love turning ideas into identities with a point of view: thoughtful in strategy, striking to look at and unmistakably yours.", "badgeTitle": "Brand identity", "badgeText": "Strategy first, then the visuals.", "servicesTitle": "What I do", "skillsTitle": "My skills", "aboutHeading": "The person behind the brands.", "heroPhoto": {"src": "/assets/hero.jpg", "thumb": "/assets/hero.jpg", "ratio": 0.75}, "nav": [{"title": "Home", "text": "/"}, {"title": "Projects", "text": "/work"}, {"title": "About", "text": "/about"}, {"title": "Contact", "text": "/contact"}], "serviceItems": [{"title": "Branding & Packaging Design", "text": "Creating distinctive visual identities and thoughtful packaging that communicate a brand’s personality and values."}, {"title": "Social Media Design", "text": "Creating cohesive, visually engaging social media graphics that strengthen a brand’s online presence."}, {"title": "Flyer & Promotional Design", "text": "Designing attractive and effective promotional materials for campaigns, events and marketing communications."}], "skills": [{"title": "Typography"}, {"title": "Colour Theory"}, {"title": "Logo Design"}, {"title": "Layout & Composition"}, {"title": "Brand Strategy & Positioning"}, {"title": "Social Media Design"}, {"title": "Product Mockups"}]}
+  ...{"heroHeadline": "Hey! I’m Hazel, a Visual & Brand Identity Designer.", "heroIntro": "I love turning ideas into identities with a point of view: thoughtful in strategy, striking to look at and unmistakably yours.", "badgeTitle": "Brand identity", "badgeText": "Strategy first, then the visuals.", "servicesTitle": "What I do", "skillsTitle": "My skills", "aboutHeading": "The person behind the brands.", "heroPhoto": {"src": "/assets/hero.jpg", "thumb": "/assets/hero.jpg", "ratio": 0.75}, "nav": [{"title": "Home", "text": "/"}, {"title": "My Projects", "text": "/work"}, {"title": "About", "text": "/about"}, {"title": "Contact", "text": "/contact"}], "serviceItems": [{"title": "Branding & Packaging Design", "text": "Creating distinctive visual identities and thoughtful packaging that communicate a brand’s personality and values."}, {"title": "Social Media Design", "text": "Creating cohesive, visually engaging social media graphics that strengthen a brand’s online presence."}, {"title": "Flyer & Promotional Design", "text": "Designing attractive and effective promotional materials for campaigns, events and marketing communications."}], "skills": [{"title": "Typography"}, {"title": "Colour Theory"}, {"title": "Logo Design"}, {"title": "Layout & Composition"}, {"title": "Brand Strategy & Positioning"}, {"title": "Social Media Design"}, {"title": "Product Mockups"}]}
 };
 
 // short in-memory cache so busy pages don't hit storage on every request

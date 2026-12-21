@@ -42,7 +42,7 @@
         box.replaceChildren(img); box.removeAttribute('aria-hidden');
       }
       HZ.words(document.getElementById('heading'), s.aboutHeading || '');
-      document.getElementById('lead').textContent = s.heroHeadline || '';
+      document.getElementById('lead').textContent = 'Hi, I’m Hazel — a brand and visual identity designer.';
       document.getElementById('about').innerHTML = (s.about || '').split(/\n{2,}/).map(t => `<p>${HZ.esc(t)}</p>`).join('');
     });
   </script>

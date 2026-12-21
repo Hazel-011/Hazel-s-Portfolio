@@ -6,7 +6,7 @@
   const page = document.body.dataset.page || '';
   const links = [
     ['home', '/', 'Home'],
-    ['work', '/work', 'Projects'],
+    ['work', '/work', 'My Projects'],
     ['about', '/about', 'About'],
     ['contact', '/contact', 'Contact']
   ];

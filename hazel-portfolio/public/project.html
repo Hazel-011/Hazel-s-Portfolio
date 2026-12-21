@@ -29,7 +29,7 @@
       const res = await fetch('/api/projects/' + encodeURIComponent(slug));
       if (!res.ok) {
         document.title = 'Not found — Hazel';
-        main.innerHTML = '<div class="wrap page-title"><h1>Project not found</h1><p>It may have been moved or unpublished.</p><p><a class="btn" href="/work">Back to work</a></p></div>';
+        main.innerHTML = '<div class="wrap page-title"><h1>Project not found</h1><p>It may have been moved or unpublished.</p><p><a class="btn" href="/work">Back to my projects</a></p></div>';
         return;
       }
       const p = await res.json();
@@ -43,7 +43,7 @@
       main.innerHTML = `
         <section class="project-hero">
           <div class="wrap">
-            <a class="back" href="/work">&larr; All work</a>
+            <a class="back" href="/work">&larr; My projects</a>
             <h1>${e(p.title)}</h1>
             <div class="project-info">
               <p class="desc">${e(p.description || '')}</p>
