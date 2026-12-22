@@ -1,0 +1,143 @@
+[
+  {
+    "id": "sample0",
+    "slug": "ember-coffee-roasters",
+    "title": "Ember Coffee Roasters",
+    "client": "Ember Coffee",
+    "year": "2026",
+    "category": "Identity",
+    "description": "Sample project. A warm, confident identity for a small-batch roaster: a simple ring mark that doubles as a cup, a bold grotesque wordmark and a palette pulled straight from the roast.\n\nReplace this with your own work, or delete it from the admin.",
+    "accent": "ember",
+    "published": true,
+    "featured": true,
+    "order": 0,
+    "createdAt": "2026-12-18T23:28:47.233Z",
+    "cover": "/samples/sample-ember-cover.svg",
+    "coverFull": "/samples/sample-ember-cover.svg",
+    "coverRatio": 1.3333,
+    "images": [
+      {
+        "src": "/samples/sample-ember-cover.svg",
+        "thumb": "/samples/sample-ember-cover.svg",
+        "ratio": 1.3333,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-ember-mark.svg",
+        "thumb": "/samples/sample-ember-mark.svg",
+        "ratio": 1.7778,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-ember-type.svg",
+        "thumb": "/samples/sample-ember-type.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      },
+      {
+        "src": "/samples/sample-ember-palette.svg",
+        "thumb": "/samples/sample-ember-palette.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      }
+    ]
+  },
+  {
+    "id": "sample1",
+    "slug": "northwind-studio",
+    "title": "Northwind Studio",
+    "client": "Northwind",
+    "year": "2025",
+    "category": "Logo",
+    "description": "Sample project. A geometric logo for an architecture studio: a mountain peak cut from a single triangle, with a flexible lockup and a pattern system for stationery.\n\nReplace this with your own work, or delete it from the admin.",
+    "accent": "azure",
+    "published": true,
+    "featured": true,
+    "order": 1,
+    "createdAt": "2026-12-18T23:28:47.233Z",
+    "cover": "/samples/sample-northwind-cover.svg",
+    "coverFull": "/samples/sample-northwind-cover.svg",
+    "coverRatio": 1.3333,
+    "images": [
+      {
+        "src": "/samples/sample-northwind-cover.svg",
+        "thumb": "/samples/sample-northwind-cover.svg",
+        "ratio": 1.3333,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-northwind-lockup.svg",
+        "thumb": "/samples/sample-northwind-lockup.svg",
+        "ratio": 1.7778,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-northwind-card.svg",
+        "thumb": "/samples/sample-northwind-card.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      },
+      {
+        "src": "/samples/sample-northwind-pattern.svg",
+        "thumb": "/samples/sample-northwind-pattern.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      }
+    ]
+  },
+  {
+    "id": "sample2",
+    "slug": "marlow-co-tea",
+    "title": "Marlow & Co. Tea",
+    "client": "Marlow & Co.",
+    "year": "2025",
+    "category": "Packaging",
+    "description": "Sample project. Packaging for a botanical tea range: colour-coded tins, a seal-style label and a rounded typeface that feels friendly, not fussy.\n\nReplace this with your own work, or delete it from the admin.",
+    "accent": "violet",
+    "published": true,
+    "featured": false,
+    "order": 2,
+    "createdAt": "2026-12-18T23:28:47.233Z",
+    "cover": "/samples/sample-marlow-cover.svg",
+    "coverFull": "/samples/sample-marlow-cover.svg",
+    "coverRatio": 1.3333,
+    "images": [
+      {
+        "src": "/samples/sample-marlow-cover.svg",
+        "thumb": "/samples/sample-marlow-cover.svg",
+        "ratio": 1.3333,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-marlow-range.svg",
+        "thumb": "/samples/sample-marlow-range.svg",
+        "ratio": 1.7778,
+        "caption": "",
+        "layout": "full"
+      },
+      {
+        "src": "/samples/sample-marlow-label.svg",
+        "thumb": "/samples/sample-marlow-label.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      },
+      {
+        "src": "/samples/sample-marlow-type.svg",
+        "thumb": "/samples/sample-marlow-type.svg",
+        "ratio": 1,
+        "caption": "",
+        "layout": "half"
+      }
+    ]
+  }
+]
