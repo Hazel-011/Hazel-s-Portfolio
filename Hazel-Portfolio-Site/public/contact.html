@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Hazel</title>
+  <meta name="description" content="Start a branding or visual identity project with Hazel.">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="contact">
+  <main>
+    <div class="wrap">
+      <div class="page-title">
+        <span class="eyebrow">Contact</span>
+        <h1 id="contact-title" class="fade pending" style="margin-top:18px">Let's make
+something.</h1>
+        <p id="contact-intro" class="fade pending">Tell me about your brand and where it's headed. I reply within a couple of working days.</p>
+      </div>
+      <a class="contact-big" id="email" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="contact-links" id="socials"></div>
+
+      <form class="contact-form" id="form" novalidate>
+        <div class="field"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="m">About the project</label><textarea id="m" name="message" rows="5" required></textarea></div>
+        <div><button class="btn" type="submit">Open in my email app <span class="arrow">&rarr;</span></button></div>
+        <p id="note" style="color:var(--fg-soft);font-size:14px;margin:0" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    let to = '';
+    HZ.site.then(s => {
+      document.getElementById('contact-title').textContent = s.contactTitle || "Let's make\nsomething.";
+      document.getElementById('contact-intro').textContent = s.contactIntro || '';
+      HZ.reveal();
+      to = s.email || '';
+      const a = document.getElementById('email');
+      if (to) { a.href = 'mailto:' + to; a.textContent = to; } else { a.style.display = 'none'; }
+      const meta = [];
+      if (s.phone) meta.push(`<a class="btn ghost" href="tel:${HZ.esc(s.phone.replace(/[^\d+]/g, ''))}">${HZ.esc(s.phone)}</a>`);
+      if (s.location) meta.push(`<span class="btn ghost static">${HZ.esc(s.location)}</span>`);
+      (s.socials || []).filter(x => x && x.url).forEach(x => meta.push(`<a class="btn ghost" ${HZ.linkAttrs(HZ.href(x.url))}>${HZ.esc(x.label || x.url)}</a>`));
+      document.getElementById('socials').innerHTML = meta.join('');
+    });
+    document.getElementById('form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const f = ev.target, note = document.getElementById('note');
+      if (!f.name.value.trim() || !/.+@.+\..+/.test(f.email.value) || !f.message.value.trim()) { note.textContent = 'Please fill in your name, a valid email and a short message.'; return; }
+      const body = `${f.message.value.trim()}\n\n— ${f.name.value.trim()} (${f.email.value.trim()})`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Project enquiry from ' + f.name.value.trim())}&body=${encodeURIComponent(body)}`;
+      note.textContent = 'Your email app should open with the message ready to send.';
+    });
+  </script>
+</body>
+</html>

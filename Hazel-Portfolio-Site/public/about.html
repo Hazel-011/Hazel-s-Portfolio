@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Hazel</title>
+  <meta name="description" content="About Hazel, a visual and brand identity designer: her story, services and the skills she brings to every project.">
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('hz-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="about">
+  <main>
+    <section class="about-top">
+      <div class="wrap">
+        <div class="page-title">
+          <span class="eyebrow">About</span>
+          <h1 id="about-title" style="margin-top:18px">Hello, I'm Hazel.</h1>
+        </div>
+        <div class="about-grid">
+          <div class="about-visual reveal" id="about-visual" aria-hidden="true"><span class="logo-mark"></span></div>
+          <div class="about-copy">
+            <div class="rich about-rich" id="about"></div>
+            <blockquote class="pull reveal" id="about-quote" hidden></blockquote>
+            <div class="mini-svc reveal" id="mini-svc" hidden>
+              <h2>What I do</h2>
+              <ul id="mini-svc-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="skills-title" class="sec-title">My Skills</h2>
+          <p class="sec-intro reveal" id="skills-intro"></p>
+        </div>
+        <ul class="skills" id="skills-list"></ul>
+      </div>
+    </section>
+
+    <section class="section about-cta-wrap">
+      <div class="wrap">
+        <div class="stage cta-band reveal" id="cta-band">
+          <span class="logo-mark stage-mark" aria-hidden="true"></span>
+          <h2 id="cta-title"></h2>
+          <a class="btn" id="cta-btn" href="/contact">Start a project <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    HZ.site.then((s) => {
+      const $ = (id) => document.getElementById(id);
+
+      HZ.split($('about-title'), s.aboutHeading || "Hello, I'm Hazel.", s.aboutAccent || '');
+      requestAnimationFrame(() => requestAnimationFrame(() => $('about-title').classList.add('in')));
+
+      // photo: the About photo, otherwise the hero image, otherwise the logo
+      const p = (s.photo && s.photo.src) ? s.photo : s.heroImage;
+      if (p && p.src) {
+        const box = $('about-visual'), img = new Image();
+        img.alt = 'Portrait of ' + (s.name || 'Hazel'); img.decoding = 'async';
+        if (p.thumb && p.thumb !== p.src) { img.srcset = p.thumb + ' 900w, ' + p.src + ' 2400w'; img.sizes = '(max-width: 800px) 100vw, 45vw'; }
+        img.src = p.src;
+        box.replaceChildren(img); box.removeAttribute('aria-hidden');
+      }
+
+      // body text: each paragraph slides up in turn
+      const body = HZ.rich(s.about);
+      const host = $('about');
+      host.replaceChildren(...body.childNodes);
+      [...host.children].forEach((el, i) => { el.classList.add('rise'); el.style.setProperty('--d', Math.min(i, 4) * 90 + 'ms'); });
+      HZ.observe(host);
+
+      if (s.aboutQuote) { $('about-quote').textContent = s.aboutQuote; $('about-quote').hidden = false; }
+
+      const items = s.serviceItems || [];
+      if (items.length) {
+        $('mini-svc-list').innerHTML = items.map((it, i) => `<li><a href="/#services"><span>${String(i + 1).padStart(2, '0')}</span>${HZ.esc(it.title)}<i aria-hidden="true">&rarr;</i></a></li>`).join('');
+        $('mini-svc').hidden = false;
+      }
+      HZ.observe(document.querySelector('.about-copy'));
+
+      // skills: same list and same look as the home page
+      HZ.splitOnScroll($('skills-title'), s.skillsTitle || 'My Skills');
+      $('skills-intro').textContent = s.skillsIntro || '';
+      HZ.renderSkills($('skills-list'), s);
+      $('skills').hidden = !(s.skillItems || []).length;
+
+      // closing call to action
+      HZ.splitOnScroll($('cta-title'), s.aboutCtaTitle || "Let's build something distinctive.");
+      const b = $('cta-btn'); b.href = HZ.href(s.aboutCtaHref || '/contact');
+      b.innerHTML = HZ.esc(s.aboutCtaLabel || 'Start a project') + ' <span class="arrow">&rarr;</span>';
+      HZ.observe($('cta-band'));
+      document.title = 'About — ' + (s.name || 'Hazel');
+    });
+  </script>
+</body>
+</html>
